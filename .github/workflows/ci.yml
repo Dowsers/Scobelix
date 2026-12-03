@@ -8,7 +8,10 @@ on:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    # Pinned: ubuntu-latest is Ubuntu 26.04, for which actions/setup-python
+    # publishes no Python 3.9 build. 24.04 still has 3.9 to 3.11, the
+    # versions the package supports and the specification tests (FR-INT-25).
+    runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
